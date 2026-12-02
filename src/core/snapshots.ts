@@ -1,4 +1,5 @@
 import { evaluate } from '../domain/analysis'
+import { buildInputRefs } from './concurrency'
 import type { Item, Parameters, Snapshot } from './types'
 
 export function createSnapshot(items: Item[], values: Parameters, scenario: string): Snapshot {
@@ -7,7 +8,10 @@ export function createSnapshot(items: Item[], values: Parameters, scenario: stri
   return {
     id: crypto.randomUUID(),
     at: new Date().toISOString(),
-    scenario, parameters, inputs,
-    result: evaluate(items, parameters)
+    scenario,
+    parameters,
+    inputs,
+    inputRefs: buildInputRefs(items),
+    result: evaluate(items, parameters),
   }
 }
